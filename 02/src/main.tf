@@ -1,22 +1,18 @@
-resource "yandex_vpc_network" "develop" {
-  name = var.vpc_name
-}
 resource "yandex_vpc_subnet" "develop" {
   name           = var.vpc_name
   zone           = var.default_zone
-  network_id     = yandex_vpc_network.develop.id
+  network_id     = "enp4hfrrso7g9d9226ve" # ID вашей сети default
   v4_cidr_blocks = var.default_cidr
 }
-
 
 data "yandex_compute_image" "ubuntu" {
   family = "ubuntu-2004-lts"
 }
 resource "yandex_compute_instance" "platform" {
   name        = "netology-develop-platform-web"
-  platform_id = "standart-v4"
+  platform_id = "standard-v1"
   resources {
-    cores         = 1
+    cores         = 2
     memory        = 1
     core_fraction = 5
   }
