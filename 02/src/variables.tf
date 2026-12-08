@@ -36,3 +36,30 @@ variable "vms_ssh_root_key" {
   default     = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICHWlLo/a3IEhGmfslRJvNAZ9Mv8bH+Fmc/vW9Fzq+Mu nekoyo@lunnen"
   description = "ssh-keygen -t ed25519"
 }
+
+variable "vms_resources" {
+  type = map(object({
+    cores         = number
+    memory        = number
+    core_fraction = number
+  }))
+  default = {
+    web = {
+      cores         = 2
+      memory        = 1
+      core_fraction = 5
+    }
+    db = {
+      cores         = 2
+      memory        = 2
+      core_fraction = 20
+    }
+  }
+}
+
+variable "vms_metadata" {
+  type = map(string)
+  default = {
+    serial-port-enable = "1"
+  }
+}
