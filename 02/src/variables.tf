@@ -1,5 +1,9 @@
 ###cloud vars
 
+variable "vpc_network_id" {
+  type        = string
+  description = "ID of the default VPC network"
+}
 
 variable "cloud_id" {
   type        = string

@@ -7,7 +7,7 @@ data "yandex_compute_image" "ubuntu" {
 resource "yandex_vpc_subnet" "develop" {
   name           = var.vpc_name
   zone           = var.default_zone
-  network_id     = "enp4hfrrso7g9d9226ve"
+  network_id     = var.vpc_network_id
   v4_cidr_blocks = var.default_cidr
 }
 
@@ -48,7 +48,7 @@ resource "yandex_compute_instance" "platform" {
 resource "yandex_vpc_subnet" "develop-db" {
   name           = "develop-db"
   zone           = "ru-central1-e"
-  network_id     = "enp4hfrrso7g9d9226ve"
+  network_id     = var.vpc_network_id
   v4_cidr_blocks = ["10.0.2.0/24"]
 }
 
